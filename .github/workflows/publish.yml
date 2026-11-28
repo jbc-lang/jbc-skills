@@ -1,0 +1,73 @@
+name: Publish
+
+# Push a tag vX.Y.Z on main, after setting X.Y.Z in package.json and
+# .claude-plugin/plugin.json.
+#
+# npm: published with trusted publishing (OIDC), so the repository holds no
+# npm token. See README.md, "Publishing", for the one-time setup on npmjs.com.
+#
+# skills.sh: there is nothing to upload. The skills CLI installs straight
+# from this public GitHub repository, and skills.sh lists repositories as
+# people install from them. The last job checks the tag installs that way.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Verify the release tag
+        id: release
+        run: |
+          version=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
+          test "$GITHUB_REF_NAME" = "v$version"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+      - name: Check skill frontmatter and versions
+        run: scripts/check-skills.sh
+      - name: Run the examples with the latest jbcc from PyPI
+        run: scripts/check-examples.sh
+
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/jbc-skills
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # No registry-url: it makes setup-node write an .npmrc that expects
+      # NODE_AUTH_TOKEN, which gets in the way of the OIDC exchange.
+      # Node 26 ships npm 11.20; trusted publishing needs npm 11.5.1 or later.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+
+  skills-sh:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Check the tag installs with the skills CLI
+        run: |
+          npx --yes skills add "$GITHUB_REPOSITORY#$GITHUB_REF_NAME" --list | tee skills.txt
+          grep -q 'jbc-program' skills.txt
