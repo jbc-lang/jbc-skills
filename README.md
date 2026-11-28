@@ -102,13 +102,15 @@ from GitHub.
   repository holds no npm token. One-time setup:
   1. Create a GitHub environment named `npm` in the repository settings,
      optionally with required reviewers.
-  2. If npm will not configure a trusted publisher for a package that does
-     not exist yet, publish the first version by hand: `npm publish --access public`.
-  3. On npmjs.com, open the `jbc-skills` package settings and add a trusted
-     publisher: GitHub Actions, organization `jbc-lang`, repository
-     `jbc-skills`, workflow `publish.yml`, environment `npm`. Allow
-     `npm publish`, not only staged publishing.
+  2. Publish the first version by hand, `npm publish --access public`:
+     npm sets up a trusted publisher only for a package that exists. The
+     workflow skips a version that is already on npm.
+  3. Add the trusted publisher:
+     `npm trust github jbc-skills --file publish.yml --repository jbc-lang/jbc-skills --environment npm --allow-publish`,
+     or the same in the package settings on npmjs.com.
   4. Optionally, set the package to disallow publishing with tokens.
+
+  Steps 1 to 3 were done for `jbc-skills` 0.1.0.
 - **skills.sh** has nothing to upload. It lists public GitHub repositories
   as people install from them with `npx skills add`. If the repository does
   not appear on skills.sh after a while, ask for it to be indexed in

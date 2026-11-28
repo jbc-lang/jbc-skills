@@ -58,7 +58,16 @@ jobs:
         with:
           node-version: 26
       - name: Publish to npm
-        run: npm publish --access public --provenance
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          # The first version was published by hand, before trusted
+          # publishing could be set up; skip a version npm already has.
+          if npm view "jbc-skills@$VERSION" version >/dev/null 2>&1; then
+            echo "jbc-skills@$VERSION is already on npm; nothing to publish."
+            exit 0
+          fi
+          npm publish --access public --provenance
 
   skills-sh:
     needs: check
