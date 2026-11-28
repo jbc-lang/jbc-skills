@@ -8,7 +8,9 @@ name: Publish
 #
 # skills.sh: there is nothing to upload. The skills CLI installs straight
 # from this public GitHub repository, and skills.sh lists repositories as
-# people install from them. The last job checks the tag installs that way.
+# people install from them. The last job checks the skills CLI finds the
+# skills in the tag; with --list it installs nothing, so skills.sh does not
+# count it as an install.
 
 on:
   push:
@@ -77,14 +79,14 @@ jobs:
           fi
           exit 1
 
-  skills-sh:
+  skills-list:
     needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
-      - name: Check the tag installs with the skills CLI
+      - name: Check the skills CLI finds the skills in the tag
         run: |
           npx --yes skills add "$GITHUB_REPOSITORY#$GITHUB_REF_NAME" --list | tee skills.txt
           grep -q 'jbc-program' skills.txt

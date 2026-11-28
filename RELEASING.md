@@ -1,9 +1,11 @@
 # Releasing jbc-skills
 
 A release publishes the skills to npm as
-[jbc-skills](https://www.npmjs.com/package/jbc-skills). The skills CLI,
-skills.sh and the Claude Code plugin read this GitHub repository directly,
-so for them the release is the tag. Replace `X.Y.Z` with the new version.
+[jbc-skills](https://www.npmjs.com/package/jbc-skills). The skills CLI
+and the Claude Code plugin read this GitHub repository directly, so for
+them the release is the tag. skills.sh shows what people install with the
+skills CLI, so a release needs nothing there either. Replace `X.Y.Z` with
+the new version.
 
 ## When to release
 
@@ -52,8 +54,9 @@ The tag starts the **Publish** workflow (`.github/workflows/publish.yml`):
    and the tagged commit is on `main`, then runs both check scripts.
 2. `npm` publishes with npm trusted publishing and a provenance statement;
    no token is involved. A version that is already on npm counts as done.
-3. `skills-sh` checks that `npx skills add jbc-lang/jbc-skills#vX.Y.Z`
-   finds the skills.
+3. `skills-list` checks that `npx skills add jbc-lang/jbc-skills#vX.Y.Z
+   --list` finds the skills. It only lists them, so it installs nothing
+   and does not count as an install on skills.sh.
 
 Watch it:
 
@@ -102,7 +105,10 @@ example for a renamed package.
 4. Optionally, set the package on npmjs.com to disallow publishing with
    tokens.
 
-skills.sh needs no setup: it lists public repositories as people install
-from them. If this repository does not appear there after a while, ask
-for it to be indexed in
+skills.sh has no publish step or account: it lists a public repository
+once someone installs from it with `npx skills add jbc-lang/jbc-skills`
+(not `--list`, which installs nothing), which reports the install to
+skills.sh. If the repository does not appear at
+<https://skills.sh/jbc-lang/jbc-skills> a while after an install, ask for
+it to be indexed in
 [vercel-labs/skills](https://github.com/vercel-labs/skills/issues).

@@ -93,8 +93,10 @@ and weekly, to notice when a new jbcc release breaks an example.
 Push a tag `vX.Y.Z` on `main`, after setting the version in `package.json`
 and `.claude-plugin/plugin.json`. The **Publish** workflow publishes to npm
 with trusted publishing, so the repository holds no npm token, and checks
-that the skills CLI installs the tag from GitHub. skills.sh and the Claude
-Code plugin read this repository directly. [RELEASING.md](RELEASING.md)
+that the skills CLI finds the skills in the tag. The skills CLI and the
+Claude Code plugin read this repository directly. skills.sh has no publish
+step: it lists the repository once people install from it with
+`npx skills add`. [RELEASING.md](RELEASING.md)
 has the steps, what to do when a release fails, and the one-time npm setup.
 
 ## License
