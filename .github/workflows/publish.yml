@@ -58,16 +58,24 @@ jobs:
         with:
           node-version: 26
       - name: Publish to npm
+        # An explicit bash shell runs with -o pipefail, so the if below sees
+        # npm's exit status rather than tee's.
+        shell: bash
         env:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
           # The first version was published by hand, before trusted
-          # publishing could be set up; skip a version npm already has.
-          if npm view "jbc-skills@$VERSION" version >/dev/null 2>&1; then
+          # publishing could be set up. Treat a version npm already has as
+          # done. npm view is not reliable for this: a version published
+          # minutes ago may not show yet, so read publish's own refusal.
+          if npm publish --access public --provenance 2>&1 | tee publish.log; then
+            exit 0
+          fi
+          if grep -q 'cannot publish over the previously published versions' publish.log; then
             echo "jbc-skills@$VERSION is already on npm; nothing to publish."
             exit 0
           fi
-          npm publish --access public --provenance
+          exit 1
 
   skills-sh:
     needs: check
