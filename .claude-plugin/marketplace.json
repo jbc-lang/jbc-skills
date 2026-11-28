@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jbc-lang",
+  "description": "Skills for jBC, the language of jBASE and Temenos T24.",
+  "owner": {
+    "name": "jbc-lang"
+  },
+  "plugins": [
+    {
+      "name": "jbc",
+      "source": "./",
+      "description": "Look up jBC in the reference guide, and write, run and debug jBC programs with jbcc."
+    }
+  ]
+}
