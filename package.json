@@ -1,6 +1,6 @@
 {
   "name": "jbc-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent skills for jBC, the language of jBASE and Temenos T24: look up the reference guide, and write, run and debug programs with jbcc.",
   "keywords": ["agent-skills", "skills", "claude-code", "codex", "jbc", "jbase", "t24", "temenos", "multivalue"],
   "homepage": "https://github.com/jbc-lang/jbc-skills#readme",

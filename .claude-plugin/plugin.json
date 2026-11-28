@@ -1,6 +1,6 @@
 {
   "name": "jbc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look up jBC in the reference guide, and write, run and debug jBC programs with jbcc.",
   "author": {
     "name": "jbc-lang"

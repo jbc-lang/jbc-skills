@@ -110,7 +110,7 @@ from GitHub.
      or the same in the package settings on npmjs.com.
   4. Optionally, set the package to disallow publishing with tokens.
 
-  Steps 1 to 3 were done for `jbc-skills` 0.1.0.
+  Steps 1 to 3 were done with `jbc-skills` 0.1.0; later versions publish from the workflow.
 - **skills.sh** has nothing to upload. It lists public GitHub repositories
   as people install from them with `npx skills add`. If the repository does
   not appear on skills.sh after a while, ask for it to be indexed in
