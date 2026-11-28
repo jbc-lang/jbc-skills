@@ -21,6 +21,9 @@ With the [skills CLI](https://skills.sh), for any supported agent:
 npx skills add jbc-lang/jbc-skills
 ```
 
+The skills are also listed on skills.sh, at
+[skills.sh/jbc-lang/jbc-skills](https://skills.sh/jbc-lang/jbc-skills).
+
 As a Claude Code plugin:
 
 ```text
