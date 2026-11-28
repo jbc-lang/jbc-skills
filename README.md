@@ -90,33 +90,12 @@ and weekly, to notice when a new jbcc release breaks an example.
 
 ## Publishing
 
-1. Set the new version in `package.json` and `.claude-plugin/plugin.json`.
-2. Merge to `main`, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
-
-The **Publish** workflow checks the tag against the version, runs the
-checks, publishes to npm, and checks that the skills CLI installs the tag
-from GitHub.
-
-- **npm** uses [trusted publishing](https://docs.npmjs.com/trusted-publishers):
-  the workflow proves its identity with GitHub's OIDC token, so the
-  repository holds no npm token. One-time setup:
-  1. Create a GitHub environment named `npm` in the repository settings,
-     optionally with required reviewers.
-  2. Publish the first version by hand, `npm publish --access public`:
-     npm sets up a trusted publisher only for a package that exists. The
-     workflow skips a version that is already on npm.
-  3. Add the trusted publisher:
-     `npm trust github jbc-skills --file publish.yml --repository jbc-lang/jbc-skills --environment npm --allow-publish`,
-     or the same in the package settings on npmjs.com.
-  4. Optionally, set the package to disallow publishing with tokens.
-
-  Steps 1 to 3 were done with `jbc-skills` 0.1.0; later versions publish from the workflow.
-- **skills.sh** has nothing to upload. It lists public GitHub repositories
-  as people install from them with `npx skills add`. If the repository does
-  not appear on skills.sh after a while, ask for it to be indexed in
-  [vercel-labs/skills](https://github.com/vercel-labs/skills/issues).
-- **Claude Code plugin**: the marketplace is this repository, so users get
-  the new version on `/plugin marketplace update`.
+Push a tag `vX.Y.Z` on `main`, after setting the version in `package.json`
+and `.claude-plugin/plugin.json`. The **Publish** workflow publishes to npm
+with trusted publishing, so the repository holds no npm token, and checks
+that the skills CLI installs the tag from GitHub. skills.sh and the Claude
+Code plugin read this repository directly. [RELEASING.md](RELEASING.md)
+has the steps, what to do when a release fails, and the one-time npm setup.
 
 ## License
 
